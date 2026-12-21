@@ -102,21 +102,23 @@ void printTreeBFS(TreeNode* root)
 }
 
 class Solution {
-private:
-    TreeNode* dfs(std::vector<int>& nums, int left, int right)
-    {
-        if (left > right) return nullptr;
-        int mid = left+(right-left)/2;
-        TreeNode* node = new TreeNode(nums[mid]);
-        node->left = dfs(nums, left, mid-1);
-        node->right = dfs(nums, mid+1, right);
-        return node;
-    }
 public:
-    TreeNode* solve(std::vector<int>& nums) {
-        TreeNode* res;
+    int solve(std::vector<int>& nums) {
+        int res;
         int n = nums.size();
-        res = dfs(nums, 0, n-1);
+        int slow = 0, fast = 0;
+        do
+        {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        }while (slow != fast);
+        slow = 0;
+        while (slow != fast)
+        {
+            slow = nums[slow];
+            fast = nums[fast];
+        }
+        res = slow;
         return res;
     }
 };
@@ -127,17 +129,17 @@ int main()
     std::cin.tie(nullptr);
     int n;
     std::cin >>n;
-    std::vector<int> nums(n, 0);
+    std::vector<int> nums(n+1, 0);
     // for (int i = 0; i < m; ++i)
     // {
-        for (int j = 0; j < n; ++j)
+        for (int j = 0; j < n+1; ++j)
         {
             std::cin>>nums[j];
         }
     // }
     Solution sol;
-    TreeNode* root = sol.solve(nums);
+    std::cout<<sol.solve(nums)<<std::endl;
     // std::cout<<111<<std::endl;
-    printTreeBFS(root);
+    // printTreeBFS(root);
     return 0;
 }
